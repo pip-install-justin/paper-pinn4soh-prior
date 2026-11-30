@@ -1,7 +1,7 @@
 # Does the PINN4SOH degradation prior help? Code and results
 
 - Code repository: https://github.com/pip-install-justin/paper-pinn4soh-prior
-- Archived copy: https://doi.org/10.5281/zenodo.24610361
+- Archived copy: https://doi.org/10.5281/zenodo.24610360 (all versions; resolves to the latest)
 - Contact: Justin Jenish, jjenish.research@gmail.com
 
 This study trains the PINN4SOH network (Wang et al., *Nature Communications*, 2024, https://doi.org/10.1038/s41467-024-48779-z) with and without its learned degradation prior under identical settings, and compares both with trivial baselines, within and across six public battery datasets: XJTU, MIT and HUST as sources, and TJU, SDU and MICH as unseen targets.
@@ -21,10 +21,14 @@ Everything is in `study/`. Each stage has its scripts and one run folder holding
 | Within-dataset check, the supplement's weights, dropout off in fine-tuning | 220 | Exploratory (PC, Z, FT) | `followup/` | `followup/followup_v1/` |
 | Wang et al.'s form of the pairwise term (their Eq. 8), generic penalty | 183 | Exploratory (S, E) | `eq8/` | `eq8/eq8_v1/` |
 | Dropout off or shared, strong penalties | 803 | Exploratory | `dropout/` | `dropout/dropout_v1/` |
+| The public PINN4SOH scripts' per-batch and small-sample protocols, within datasets | 3,760 | Exploratory | `protocols_seeds/` | `protocols_seeds/protocols_v1/` |
+| More seeds for prior minus no prior, no target labels, the code's weights | 1,203 | Exploratory | `protocols_seeds/` | `protocols_seeds/seeds_v1/` |
 
 "The supplement's weights" are the loss weights in Wang et al.'s Supplementary Information, as opposed to the public code's weights.
 
-**Contrasts.** Each stage's contrast table (`tests.csv` and `secondary.csv` for the main test, `planned.csv` and `secondary.csv` for SDU, `contrasts.csv` elsewhere) lists every contrast by label (H1, T2, F3, FT1, E5, …) with a description, the estimate, its 95% interval and, where planned, the verdict. Negative differences favour the first term. `confirmatory/confirmatory_v1/outputs/tables.md` sets out all results of the main test as tables, from Table 1 (primary contrasts on TJU) to Table 25.
+The last two stages share one runner, `run_protocols_seeds.py`. In their `results.jsonl`, `kind` is `m3` for the protocol runs and `m4` for the more-seeds runs. The protocol runs train through PINN4SOH's own `main_XJTU.py`, `main_MIT.py`, `main_HUST.py` and `main_TJU.py` settings: one model per batch (XJTU, TJU) or on the full training set (MIT, HUST), and the scripts' small-sample settings with one to four training cells (`n`). Their arms are `prior` (the script's own loss weights), `none` (α = β = 0), `pde` (β = 0), `pair` (α = 0) and, for the XJTU small-sample settings, `prior_shared` (the prior with one dropout mask shared by the two rows of each pair). Each record also holds the test RMSE of every test cell (`cells`).
+
+**Contrasts.** Each stage's contrast table (`tests.csv` and `secondary.csv` for the main test, `planned.csv` and `secondary.csv` for SDU, `contrasts.csv` elsewhere) lists every contrast by label (H1, T2, F3, FT1, E5, …) with a description, the estimate, its 95% interval and, where planned, the verdict. Negative differences favour the first term. The protocol runs' `contrasts.csv` lists each protocol (for example "XJTU small sample n=1"), contrast and resampling unit (`run`: seeds; `cell`: seeds and test cells); their `means.csv` and `per_setting.csv` give each arm's mean error and each setting's paired differences. `confirmatory/confirmatory_v1/outputs/tables.md` sets out all results of the main test as tables, from Table 1 (primary contrasts on TJU) to Table 25.
 
 **Figures.** `overview/figures/`: `fig1_trajectories` (SOH against row for every cell of every dataset) and `fig5_prior_effect_summary` (prior minus no prior across targets, with no target labels and after fine-tuning). `confirmatory/confirmatory_v1/figures/`: `fig1_primary_contrasts` (planned contrasts on TJU), `fig2_models` (models on TJU by source), `fig3_example_cells` (the median cell of each TJU batch) and `fig4_error_parts_and_rungs` (early error, missed fall and error after an offset, by input scaling).
 
@@ -48,11 +52,13 @@ python posthoc.py --from-cells      # post hoc contrasts from outputs/posthoc/ce
 python make_tables.py               # rewrites confirmatory_v1/outputs/tables.md from the outputs (its last printed
                                     # checks need the data and are skipped without it)
 cd ..
-python reanalyze_later_stages.py    # the five later stages: recomputes every contrast from the per-cell files and
-                                    # compares it with the saved results; writes nothing
+python reanalyze_later_stages.py    # the later stages: recomputes every contrast from the per-cell files and
+                                    # compares it with the saved results; writes nothing in the repository
+cd protocols_seeds
+python batch_resampled.py           # post hoc: XJTU one-cell prior - none with batches resampled as well as seeds
 ```
 
-`reanalyze_later_stages.py` recomputes 306 contrasts (exploratory 28, SDU planned 4, SDU secondary 32, follow-up 46, Eq. 8 and generic penalty 40, dropout 156). It reproduced every saved estimate, interval and p-value to within 1.5 × 10⁻¹⁶.
+`reanalyze_later_stages.py` recomputes 502 contrasts (exploratory 28, SDU planned 4, SDU secondary 32, follow-up 46, Eq. 8 and generic penalty 40, dropout 156, protocols 148, more seeds 48). It reproduced every saved estimate, interval and p-value to within 1.5 × 10⁻¹⁶.
 
 ## Rerunning everything
 
@@ -66,7 +72,7 @@ python reanalyze_later_stages.py    # the five later stages: recomputes every co
    ```
    The scripts expect `PINN4SOH/` beside `study/`, and import `PINN4SOH/Model/Model.py` unchanged. The upstream repository later changed some default settings; use the commit above.
 3. The preprocessed XJTU, MIT, HUST and TJU files come with the PINN4SOH repository, in `PINN4SOH/data/`. `study/foundations/outputs/data_manifest.csv` lists the SHA-256 of every file used; `python dataset_facts.py` (in `study/foundations/`) rewrites it for comparison.
-4. Move the deposited run folders (`confirmatory_v1`, `explore_v1`, `second_v1`, `followup_v1`, `eq8_v1`, `dropout_v1`, `pilot_v1`, `controls_v1`) elsewhere, or the run scripts treat their jobs as already done.
+4. Move the deposited run folders (`confirmatory_v1`, `explore_v1`, `second_v1`, `followup_v1`, `eq8_v1`, `dropout_v1`, `protocols_v1`, `seeds_v1`, `pilot_v1`, `controls_v1`) elsewhere, or the run scripts treat their jobs as already done.
 
 Numbers change with the processor and thread count. The runs used one thread each on AMD EPYC 7K62 processors (`environment.json` in each run folder), so an exact match needs that setup.
 
@@ -103,6 +109,8 @@ cd ../eq8
 python run_eq8.py --workers 46 --tag eq8_v1 && python analyze_eq8.py            # needs followup_v1
 cd ../dropout
 python run_dropout.py --workers 46 --tag dropout_v1 && python analyze_dropout.py    # needs followup_v1 and eq8_v1
+cd ../protocols_seeds
+python run_protocols_seeds.py --workers 190 && python analyze_protocols.py && python analyze_seeds.py   # needs followup_v1
 cd ../overview
 python make_overview_figures.py
 ```
@@ -116,7 +124,7 @@ The pipeline test `test_scaling_matches_upstream_loader` imports PINN4SOH's own 
             for col in df.columns[:-1]:
                 df[col] = df[col].astype(float)
 ```
-Nothing else uses that loader.
+The protocol runs (`run_protocols_seeds.py`, kind `m3`) also use that loader, through PINN4SOH's own scripts, and were run with this change; nothing else uses it. They also sort PINN4SOH's directory listings by name, since the scripts pick training and test files by position and `os.listdir` order is arbitrary on Linux.
 
 ## Data
 
@@ -137,7 +145,7 @@ The preprocessed per-cycle files for XJTU, MIT, HUST and TJU used here are those
 
 ## Not included
 
-- **Row-level predictions** (`runs/` in each stage). They hold target labels, including MIT's. Every per-cell metric is in the `cells.csv.gz` files. `fig3_example_cells`, `posthoc.py` without `--from-cells`, and the analysis scripts' own reproduction checks need the predictions, so they need a rerun. The `--check-reference` options of `explore.py`, `run_second.py` and `run_followup.py` compare retrained runs with an `exploratory/reference.npz` built from the original main-test predictions, which is not included.
+- **Row-level predictions** (`runs/` in each stage). They hold target labels, including MIT's. Every per-cell metric is in the `cells.csv.gz` files. `fig3_example_cells`, `posthoc.py` without `--from-cells`, `analyze_seeds.py`, and the analysis scripts' own reproduction checks need the predictions, so they need a rerun (`reanalyze_later_stages.py` recomputes `analyze_seeds.py`'s contrasts from its per-cell file). The `--check-reference` options of `explore.py`, `run_second.py` and `run_followup.py` compare retrained runs with an `exploratory/reference.npz` built from the original main-test predictions, which is not included.
 - **PINN4SOH code and data.** The repository states no licence, so nothing from it is copied here; clone it as above.
 - **TJU files with recomputed slopes** (`data/TJU_eq7/`) and the row-level output of `tju_feature_check.py`. Both contain values from the PINN4SOH TJU files; the commands above rebuild them.
 

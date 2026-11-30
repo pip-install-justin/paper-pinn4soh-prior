@@ -1,0 +1,7 @@
+{
+ "cpu": "AMD EPYC 7K62 48-Core Processor",
+ "numpy": "2.5.1",
+ "python": "3.12.16",
+ "threads_per_run": 1,
+ "torch": "2.11.0+cpu"
+}
