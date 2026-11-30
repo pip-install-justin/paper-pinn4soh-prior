@@ -1,0 +1,14 @@
+{
+ "runs": 300,
+ "repro_runs": 120,
+ "repro_max_abs_diff": 0.0,
+ "ft_fits": 2160,
+ "ft_epochs_median": 50.5,
+ "cpu_secs": 44114,
+ "planned": {
+  "T1 both vs none, zero-label": "not supported",
+  "T2 fine-tuned PINN4SOH vs fine-tuned without prior": "not supported",
+  "T3 both vs weight decay 1e-6, zero-label": "not supported",
+  "T4 both vs baseline chosen on source validation": "not supported"
+ }
+}

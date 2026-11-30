@@ -1,0 +1,16 @@
+# Upstream code and data, cloned separately (see README.md)
+PINN4SOH/
+
+# Rebuilt locally
+__pycache__/
+*.pyc
+runs/
+dry/
+study/second_target/data/TJU_eq7/
+study/second_target/outputs/tju_feature_rows.csv.gz
+study/foundations/outputs/tju_row_to_raw_cycle.csv
+
+# Unpacked copies of the gzipped per-cell files
+study/confirmatory/confirmatory_v1/outputs/cells.csv
+study/confirmatory/confirmatory_v1/outputs/posthoc/cells.csv
+study/exploratory/explore_v1/outputs/cells.csv

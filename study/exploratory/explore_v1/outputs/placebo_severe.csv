@@ -1,0 +1,5 @@
+variant,HUST,MIT,XJTU
+abs_nom:both,23,0,1
+abs_nom:none,26,0,11
+abs_nom:smooth_generic_0.002,17,0,9
+abs_nom:weight_decay_1e-06,19,0,4

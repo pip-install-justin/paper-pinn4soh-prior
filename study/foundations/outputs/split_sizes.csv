@@ -1,0 +1,7 @@
+pair,source_train_cells,target_test_cells
+XJTU_2C_to_XJTU_2C,6,2
+XJTU_2C_to_XJTU_3C,6,3
+XJTU_2C_to_XJTU_R2.5,6,2
+XJTU_to_MIT,42,23
+MIT_to_XJTU,102,13
+MIT_to_HUST,102,19

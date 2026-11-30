@@ -1,0 +1,5 @@
+scenario,two_stage,seeds_iid
+estimated parts,0.966,0.911
+"estimated parts, heavy-tailed seeds",0.971,0.918
+draw SD at least 0.02 per source,0.97,0.914
+group effect doubled,0.958,0.903

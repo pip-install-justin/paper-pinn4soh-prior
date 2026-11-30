@@ -1,0 +1,9 @@
+{
+ "runs": 1020,
+ "cells_rows": 218400,
+ "repro_runs": 120,
+ "repro_max_abs_diff": 0.0,
+ "ft_fits": 3240,
+ "ft_epochs_median": 34.0,
+ "cpu_secs": 494734
+}

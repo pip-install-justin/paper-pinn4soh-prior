@@ -1,0 +1,30 @@
+{
+ "H1": {
+  "holm_p": 0.26,
+  "final": "not supported"
+ },
+ "H2": {
+  "holm_p": 0.028,
+  "final": "source-dependent"
+ },
+ "H3": {
+  "holm_p": 0.0007,
+  "final": "supported"
+ },
+ "H4a": {
+  "holm_p": 1.0,
+  "final": "not supported"
+ },
+ "H4b": {
+  "holm_p": 1.0,
+  "final": "not supported"
+ },
+ "H4c": {
+  "holm_p": 0.024,
+  "final": "source-dependent"
+ },
+ "H5": {
+  "holm_p": 0.399,
+  "final": "not supported"
+ }
+}

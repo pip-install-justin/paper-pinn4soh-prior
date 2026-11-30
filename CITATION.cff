@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite them as below."
+title: "Does the PINN4SOH degradation prior help? Code and results"
+type: software
+version: "1.0.0"
+date-released: "2026-11-30"
+authors:
+  - family-names: Jenish
+    given-names: Justin
+    affiliation: "Independent Researcher, Anaheim, CA, USA"
+    email: jjenish.research@gmail.com
+doi: "10.5281/zenodo.24610361"
+repository-code: "https://github.com/pip-install-justin/paper-pinn4soh-prior"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - battery state of health
+  - physics-informed neural networks
+  - PINN4SOH
+  - cross-dataset transfer
+  - reproducibility

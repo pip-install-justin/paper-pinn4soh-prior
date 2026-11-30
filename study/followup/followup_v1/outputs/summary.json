@@ -1,0 +1,12 @@
+{
+ "runs": 220,
+ "ft_fits": 11520,
+ "cpu_secs": 154069,
+ "ft_epochs_median": 50.0,
+ "repro_tju_vs_confirmatory_max": 0.0,
+ "repro_new_vs_second_max": 0.0,
+ "repro_ft_train_vs_second_max": 0.0,
+ "repro_tju_vs_confirmatory_n": 120,
+ "repro_new_vs_second_n": 120,
+ "repro_ft_train_vs_second_n": 2160
+}

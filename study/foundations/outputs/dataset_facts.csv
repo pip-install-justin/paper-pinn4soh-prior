@@ -1,0 +1,4 @@
+dataset,cells,rows,nonfinite_rows,dropped_by_full_life_filter_pct,rows_outside_3sigma_on_label_pct,cycles_min,cycles_median,cycles_max,nominal_ah_used,start_soh_min,start_soh_median,start_soh_max,end_soh_min,end_soh_median,end_soh_max,constant_features_after_filter
+XJTU,55,23297,151,4.35,0.54,121,392,942,2.0,0.842,0.958,0.974,0.778,0.81,0.867,0
+MIT,125,85577,0,4.34,1.3,36,622,2156,1.1,0.951,0.977,0.998,0.804,0.843,0.968,0
+HUST,77,144366,0,0.83,0.0,1123,1855,2672,1.1,1.056,1.082,1.118,0.8,0.801,0.822,0

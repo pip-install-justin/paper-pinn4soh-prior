@@ -1,0 +1,24 @@
+{
+ "runs": 183,
+ "cpu_secs": 19845,
+ "repro": [
+  {
+   "id": "HUST_d2_s1011_both_si",
+   "keys": 70,
+   "shape_mismatches": 0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "id": "MIT_d1_s1006_none_b512",
+   "keys": 52,
+   "shape_mismatches": 0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "id": "XJTU_d0_s1001_none",
+   "keys": 106,
+   "shape_mismatches": 0,
+   "max_abs_diff": 0.0
+  }
+ ]
+}
